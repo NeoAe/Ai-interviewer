@@ -60,16 +60,20 @@ function DropdownMenuLabel({
 }: MenuPrimitive.GroupLabel.Props & {
   inset?: boolean;
 }) {
+  // Base UI requires GroupLabel to be inside a Group context.
+  // We wrap it here so callers don't need to manually add a DropdownMenuGroup.
   return (
-    <MenuPrimitive.GroupLabel
-      data-slot="dropdown-menu-label"
-      data-inset={inset}
-      className={cn(
-        "text-muted-foreground data-inset:pl-7 px-1.5 py-1 text-xs font-medium",
-        className
-      )}
-      {...props}
-    />
+    <MenuPrimitive.Group>
+      <MenuPrimitive.GroupLabel
+        data-slot="dropdown-menu-label"
+        data-inset={inset}
+        className={cn(
+          "text-muted-foreground data-inset:pl-7 px-1.5 py-1 text-xs font-medium",
+          className
+        )}
+        {...props}
+      />
+    </MenuPrimitive.Group>
   );
 }
 

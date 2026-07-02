@@ -9,6 +9,7 @@ import { ScoreMeter } from "@/components/dashboard/score-meter";
 import { ProgressChart } from "@/components/dashboard/progress-chart";
 import { SuggestionsList } from "@/components/dashboard/suggestions-list";
 import { RecentInterviews } from "@/components/dashboard/recent-interviews";
+import type { ReactNode } from "react";
 
 export default async function DashboardOverviewPage() {
   const supabase = await createClient();
@@ -22,33 +23,39 @@ export default async function DashboardOverviewPage() {
 
   const fullName = user.user_metadata?.full_name ?? "User";
 
-  const stats = [
+  const stats: Array<{
+    title: string;
+    value: string;
+    description: string;
+    icon: ReactNode;
+    trend: { value: string; isPositive: boolean };
+  }> = [
     {
       title: "Total Interviews",
       value: "12",
       description: "Completed practice sessions",
-      icon: Video,
+      icon: <Video className="h-4 w-4" />,
       trend: { value: "+2", isPositive: true },
     },
     {
       title: "Coding Accuracy",
       value: "84%",
       description: "Syntax and complexity score",
-      icon: Code2,
+      icon: <Code2 className="h-4 w-4" />,
       trend: { value: "+4.2%", isPositive: true },
     },
     {
       title: "Communication",
       value: "78%",
       description: "Behavioral structure index",
-      icon: BrainCircuit,
+      icon: <BrainCircuit className="h-4 w-4" />,
       trend: { value: "+1.5%", isPositive: true },
     },
     {
       title: "Practice Time",
       value: "18.5h",
       description: "Total duration in simulator",
-      icon: Clock,
+      icon: <Clock className="h-4 w-4" />,
       trend: { value: "+3h", isPositive: true },
     },
   ];

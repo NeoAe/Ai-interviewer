@@ -193,16 +193,31 @@ export function useWebSpeech(params?: UseWebSpeechParams) {
           }
         };
 
-        utterance.onerror = (e) => {
-          console.error("Speech Synthesis Error:", e);
+        utterance.onerror = (e: SpeechSynthesisErrorEvent) => {
+          // 'interrupted' fires when we call cancel() deliberately — not a real error
+          if (e.error === "interrupted" || e.error === "canceled") {
+            setIsSpeaking(false);
+            return;
+          }
+          console.error("Speech Synthesis Error:", e.error);
           setIsSpeaking(false);
         };
 
-        // Select default local english speaker voice
-        const voices = window.speechSynthesis.getVoices();
-        const englishVoice = voices.find((v) => v.lang.startsWith("en-"));
-        if (englishVoice) {
-          utterance.voice = englishVoice;
+        // Voices load asynchronously — try immediately, then wait for the event
+        const applyVoice = () => {
+          const voices = window.speechSynthesis.getVoices();
+          const englishVoice = voices.find((v) => v.lang.startsWith("en-"));
+          if (englishVoice) {
+            utterance.voice = englishVoice;
+          }
+        };
+
+        applyVoice();
+        if (window.speechSynthesis.getVoices().length === 0) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            applyVoice();
+            window.speechSynthesis.onvoiceschanged = null;
+          };
         }
 
         utteranceRef.current = utterance;

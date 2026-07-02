@@ -2,22 +2,22 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 interface StatsCardProps {
   title: string;
   value: string | number;
   description: string;
-  icon: LucideIcon;
+  icon: ReactNode;
   trend?: {
     value: string;
     isPositive: boolean;
   };
 }
 
-export function StatsCard({ title, value, description, icon: Icon, trend }: StatsCardProps) {
+export function StatsCard({ title, value, description, icon, trend }: StatsCardProps) {
   return (
     <motion.div
       whileHover={{ y: -4, scale: 1.01 }}
@@ -33,7 +33,7 @@ export function StatsCard({ title, value, description, icon: Icon, trend }: Stat
             {title}
           </CardTitle>
           <div className="bg-primary/5 text-primary border-primary/10 rounded-lg border p-2">
-            <Icon className="h-4 w-4" />
+            {icon}
           </div>
         </CardHeader>
 

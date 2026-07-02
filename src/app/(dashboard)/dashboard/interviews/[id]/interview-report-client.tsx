@@ -65,8 +65,8 @@ function RadarChart({ data }: { data: { label: string; value: number }[] }) {
     const points: string[] = [];
     for (let i = 0; i < totalAxes; i++) {
       const angle = (i * 2 * Math.PI) / totalAxes;
-      const x = center + radius * Math.sin(angle);
-      const y = center - radius * Math.cos(angle);
+      const x = Math.round((center + radius * Math.sin(angle)) * 1e4) / 1e4;
+      const y = Math.round((center - radius * Math.cos(angle)) * 1e4) / 1e4;
       points.push(`${x},${y}`);
     }
     return points.join(" ");
@@ -79,8 +79,8 @@ function RadarChart({ data }: { data: { label: string; value: number }[] }) {
       const val = data[i].value;
       const radius = maxRadius * (val / 100);
       const angle = (i * 2 * Math.PI) / totalAxes;
-      const x = center + radius * Math.sin(angle);
-      const y = center - radius * Math.cos(angle);
+      const x = Math.round((center + radius * Math.sin(angle)) * 1e4) / 1e4;
+      const y = Math.round((center - radius * Math.cos(angle)) * 1e4) / 1e4;
       points.push(`${x},${y}`);
     }
     return points.join(" ");
@@ -110,8 +110,8 @@ function RadarChart({ data }: { data: { label: string; value: number }[] }) {
         {/* Draw spoke axis lines */}
         {data.map((_, i) => {
           const angle = (i * 2 * Math.PI) / totalAxes;
-          const x2 = center + maxRadius * Math.sin(angle);
-          const y2 = center - maxRadius * Math.cos(angle);
+          const x2 = Math.round((center + maxRadius * Math.sin(angle)) * 1e4) / 1e4;
+          const y2 = Math.round((center - maxRadius * Math.cos(angle)) * 1e4) / 1e4;
           return (
             <line
               key={i}

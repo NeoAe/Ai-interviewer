@@ -99,7 +99,7 @@ export async function generateMockQuestions(
   else if (params.duration <= 45) numQuestions = 7;
   else if (params.duration <= 60) numQuestions = 10;
 
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const systemInstruction = `You are an expert technical interviewer and recruiting manager.
 Your task is to generate highly realistic, relevant, and technical mock interview questions.
@@ -178,7 +178,7 @@ export async function getFeedbackStream(
     });
   }
 
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const prompt = `You are a mock interview coach.
 The candidate was asked: "${question}"
@@ -229,7 +229,7 @@ export async function evaluateInterview(
     return getFallbackEvaluation();
   }
 
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const systemInstruction = `You are an expert technical assessor and recruiter.
 Grade the candidate's complete set of interview responses. Return overall and specific category scores out of 100, details on strengths, weaknesses, constructive summaries, and links to references.`;

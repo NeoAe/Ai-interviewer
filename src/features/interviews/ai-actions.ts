@@ -8,6 +8,8 @@ import {
   completeInterview,
 } from "@/features/interviews/db-utils";
 import { generateMockQuestions, evaluateInterview } from "@/lib/gemini";
+import { syncUserSession } from "@/features/auth/db-utils";
+import { createClient } from "@/lib/supabase/server";
 
 interface SetupInterviewParams {
   userId: string;
@@ -34,6 +36,24 @@ interface SubmitInterviewParams {
  */
 export async function setupInterviewSessionAction(params: SetupInterviewParams) {
   try {
+    // 0. Sync the Supabase auth user into the Prisma public.users table (upsert).
+    //    This ensures the foreign key constraint on public.interviews is satisfied.
+    const supabase = await createClient();
+    const {
+      data: { user: authUser },
+    } = await supabase.auth.getUser();
+
+    if (!authUser) {
+      return { success: false, error: "Not authenticated." };
+    }
+
+    await syncUserSession(
+      authUser.id,
+      authUser.email!,
+      authUser.user_metadata?.full_name ?? null,
+      authUser.user_metadata?.avatar_url ?? null
+    );
+
     // 1. Initialize the interview session record in public.interviews
     const interview = await createInterview(params.userId, params.track, params.skills);
 
