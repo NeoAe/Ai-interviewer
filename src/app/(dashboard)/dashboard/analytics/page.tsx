@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 const AnalyticsClient = dynamic(
   () => import("./analytics-client").then((mod) => mod.AnalyticsClient),
   {
-    ssr: false,
     loading: () => (
       <div className="bg-muted/20 text-muted-foreground flex h-96 animate-pulse items-center justify-center rounded-lg text-xs">
         Loading charts...

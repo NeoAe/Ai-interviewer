@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 const AiSimulatorClient = dynamic(
   () => import("./ai-simulator-client").then((mod) => mod.AiSimulatorClient),
   {
-    ssr: false,
     loading: () => (
       <div className="bg-muted/20 text-muted-foreground flex h-96 animate-pulse items-center justify-center rounded-lg text-xs">
         Loading simulator workspace...
@@ -18,7 +17,6 @@ const AiSimulatorClient = dynamic(
 const InterviewReportClient = dynamic(
   () => import("./interview-report-client").then((mod) => mod.InterviewReportClient),
   {
-    ssr: false,
     loading: () => (
       <div className="bg-muted/20 text-muted-foreground flex h-96 animate-pulse items-center justify-center rounded-lg text-xs">
         Loading diagnostic report...
